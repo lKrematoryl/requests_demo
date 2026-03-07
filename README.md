@@ -11,14 +11,16 @@ This project demonstrates professional engineering practices—including strict 
 
 This framework is built on four core pillars:
 
-1.  **Strict Type Safety**: All requests and responses are modeled using **Pydantic V2**. We do not pass raw dictionaries; we pass typed objects.
-2.  **Smart Clients**: The API clients act as intelligent gateways. They handle "Just-In-Time" data transformation (flattening nested objects, filtering optional parameters) immediately before the request is sent, ensuring the test code remains clean and high-level.
-3.  **Registry Pattern**: We avoid "import soup" by using centralized registries (`SchemaRegistry`, `PayloadRegistry`). Test classes access everything via `self.schema` and `self.payload`.
-4.  **Factory Pattern**: Data generation is handled by robust factories that support:
+1. **Focus on request library**: This framework heavily focused only on one particular library -- **requests**. Other instruments are used only to extent of necessity, e.g. pytest
+2. **Strict Type Safety**: All requests and responses are modeled using **Pydantic V2**. We do not pass raw dictionaries; we pass typed objects.
+3. **Smart Clients**: The API clients act as intelligent gateways. They handle "Just-In-Time" data transformation (flattening nested objects, filtering optional parameters) immediately before the request is sent, ensuring the test code remains clean and high-level.
+4. **Registry Pattern**: We avoid "import soup" by using centralized registries (`SchemaRegistry`, `PayloadRegistry`). Test classes access everything via `self.schema` and `self.payload`.
+5. **Factory Pattern**: Data generation is handled by robust factories that support:
     * **Valid Data**: Randomly generated valid payloads.
     * **Custom Data**: Valid payloads with specific overrides.
     * **Corrupted Data**: Invalid types for negative testing.
     * **Empty/None Data**: Boundary testing for optional fields.
+6. **Naming**: all api requests' names are taken from documentation wothout changes
 
 ## 🛠 Tech Stack
 
